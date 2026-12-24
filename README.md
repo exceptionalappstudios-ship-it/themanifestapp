@@ -11,9 +11,9 @@ index.html                 Home page
 privacy-policy/index.html  Privacy policy  (/privacy-policy/)
 terms-conditions/index.html Terms          (/terms-conditions/)
 404.html                   Not-found page
-assets/css/site.css        All styles (pastel theme, waves, doodles, phone mockups)
+assets/css/site.css        All styles (pastel sections, waves, phone mockups)
 assets/js/site.js          Menu, FAQ tabs, reviews marquee, click-to-load video, scroll reveals
-assets/fonts/              Self-hosted Rubik, DM Sans, Caveat Brush (SIL Open Font License)
+assets/fonts/              Self-hosted Fraunces and Plus Jakarta Sans (SIL Open Font License)
 assets/img/                App icon, store badges, app screenshots, imagery
 assets/guides/             Free Manifestation Starter Kit PDF
 .htaccess                  Security headers, caching, 404, redirects from the old site's URLs
