@@ -8,6 +8,9 @@ A static site with no build step and no dependencies: plain HTML, CSS and a smal
 
 ```
 index.html                 Home page
+law-of-attraction/         Guide: what the law of attraction is   (/law-of-attraction/)
+how-to-manifest/           Guide: 7-step manifestation method      (/how-to-manifest/)
+affirmations/              Guide: 60 law of attraction affirmations (/affirmations/)
 privacy-policy/index.html  Privacy policy  (/privacy-policy/)
 terms-conditions/index.html Terms          (/terms-conditions/)
 404.html                   Not-found page
@@ -17,7 +20,10 @@ assets/fonts/              Self-hosted Fraunces and Plus Jakarta Sans (SIL Open 
 assets/img/                App icon, store badges, app screenshots, imagery
 assets/guides/             Free Manifestation Starter Kit PDF
 .htaccess                  Security headers, caching, 404, redirects from the old site's URLs
-robots.txt, sitemap.xml
+robots.txt, sitemap.xml     Crawling; update <lastmod> in sitemap.xml when a page changes
+llms.txt                   Plain-text summary of the app and guides for AI search engines
+manifest.webmanifest       Web app manifest (links the App Store and Google Play apps)
+assets/img/og-image.jpg    1200x630 image used when pages are shared
 ```
 
 ## Preview locally
@@ -31,6 +37,13 @@ Then open http://localhost:8000.
 ## Deploy (Hostinger)
 
 Upload everything except `.git` and `README.md` into the site's `public_html` folder (File Manager, FTP, or Hostinger's Git deploy). Keep `.htaccess`: it sets the security headers and keeps the old `/guides/manifestation-starter-kit.pdf` link working.
+
+## SEO maintenance
+
+- Each target keyword has one page: the homepage targets "manifestation app" and "law of attraction app"; the guides target "law of attraction", "how to manifest" and "law of attraction affirmations". Don't create other pages aimed at the same searches.
+- Ratings and download counts appear in page text and in the structured data (`MobileApplication` in index.html and `llms.txt`). Keep them in line with the App Store and Google Play; as of 24 December 2026: 4.6 average from 7,575 ratings, 1M+ downloads.
+- FAQ answers are repeated in each page's `FAQPage` structured data. When you edit a visible FAQ, edit the JSON-LD too.
+- When you update a guide, change its "Updated" date, the `dateModified` in its JSON-LD and its `<lastmod>` in sitemap.xml.
 
 ## Notes
 
