@@ -163,7 +163,7 @@
   var text = document.createElement("div");
   text.className = "install-bar__text";
   var strong = document.createElement("strong"); strong.textContent = "Manifest";
-  var small = document.createElement("span"); small.textContent = "4.6★ · 1M+ downloads";
+  var small = document.createElement("span"); small.textContent = "4.6★ · 1M+";
   text.appendChild(strong); text.appendChild(small);
 
   var link = document.createElement("a");
