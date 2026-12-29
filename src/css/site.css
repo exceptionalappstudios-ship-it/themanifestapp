@@ -1159,6 +1159,26 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
 .tile--video .video-wrap { padding: 24px 36px 24px 0; }
 .tile--video .video-card { max-width: 300px; margin: 0 auto; }
 .video-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin: 10px 0 0; }
+/* Hero video */
+.hero-art--video { min-height: 0; padding: 14px 0 28px; animation: none; }
+.video-card--hero { aspect-ratio: 16 / 9; max-width: 600px; border-radius: 24px; z-index: 2; border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 44px 90px -34px rgba(0, 0, 0, 0.85); }
+.video-card--hero::after { background: linear-gradient(180deg, rgba(27, 17, 64, 0) 50%, rgba(27, 17, 64, 0.55) 100%); }
+.video-card--hero .play { width: 86px; height: 86px; }
+.video-card__label { position: absolute; left: 18px; bottom: 16px; z-index: 2; color: #fff; font-size: 0.82rem; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: rgba(27, 17, 64, 0.55); border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px); }
+.hero-art--video .float-card--review { bottom: -4px; right: -6px; }
+@media (max-width: 940px) {
+  .hero-art--video { padding: 6px 0 0; }
+  .hero-art--video .float-card--review { display: none; }
+  .video-card--hero { max-width: none; border-radius: 18px; }
+  .video-card--hero .play { width: 68px; height: 68px; }
+}
+/* Store screenshots row */
+.screens { padding-bottom: clamp(32px, 5vw, 56px); }
+.screens .section-head { margin-bottom: 24px; }
+.screens-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px max(20px, calc((100vw - var(--container)) / 2 + 20px)) 28px; scrollbar-width: thin; scrollbar-color: var(--accent-soft) transparent; -webkit-overflow-scrolling: touch; }
+.screens-track:focus-visible { outline: 2px solid var(--violet); outline-offset: -2px; }
+.screens-track img { flex: none; width: 230px; height: auto; border-radius: 22px; scroll-snap-align: center; box-shadow: var(--shadow-md); background: #2b1d5c; }
+@media (max-width: 640px) { .screens-track { gap: 12px; padding-bottom: 22px; } .screens-track img { width: 200px; border-radius: 18px; } }
 .tile .link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; color: var(--accent); margin-bottom: 26px; }
 
 @media (max-width: 1000px) {
