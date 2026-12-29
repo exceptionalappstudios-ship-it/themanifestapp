@@ -1247,13 +1247,26 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
 .trust-cards strong { display: block; color: #fff; font-weight: 600; font-size: 0.98rem; line-height: 1.2; }
 .trust-cards small { display: block; color: rgba(255, 255, 255, 0.68); font-size: 0.8rem; margin-top: 3px; line-height: 1.35; }
 .cta-art { display: none; }
-@media (min-width: 1100px) {
-  .cta-band { padding-right: 300px; padding-left: 300px; }
-  .cta-art { display: block; position: absolute; right: 36px; bottom: -150px; width: 230px; z-index: -1; transform: rotate(8deg); }
-  .cta-art img { border-radius: 26px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.8); opacity: 0.95; }
+.cta-copy { min-width: 0; }
+@media (min-width: 1000px) {
+  .cta-band {
+    display: grid; grid-template-columns: minmax(0, 1fr) 250px; column-gap: clamp(40px, 5vw, 80px);
+    align-items: center; text-align: left; padding: clamp(48px, 5vw, 64px) clamp(40px, 5vw, 72px) clamp(40px, 4vw, 56px);
+  }
+  .cta-band .eyebrow { justify-content: flex-start; }
+  .cta-band h2 { max-width: 16ch; margin-inline: 0; }
+  .cta-band .lead { max-width: 540px; margin: 0 0 30px; }
+  .cta-band .store-badges { justify-content: flex-start; }
+  .cta-band .cta-icon { margin: 0 0 22px; }
+  .cta-art { display: block; grid-column: 2; grid-row: 1; width: 250px; justify-self: end; transform: rotate(5deg); margin: 10px 8px 0 0; }
+  .cta-art img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.8); }
+  .trust-cards { grid-column: 1 / -1; grid-row: 2; max-width: none; margin-top: 44px; }
+  .trust-cards li { padding: 18px 22px; }
 }
 @media (max-width: 760px) {
   .trust-cards { grid-template-columns: 1fr; gap: 10px; }
+  .cta-band .store-badges { gap: 10px; }
+  .cta-band .store-badges img { height: 44px; }
 }
 
 /* ---------- Homepage FAQ (single column) and CTA spacing ---------- */
