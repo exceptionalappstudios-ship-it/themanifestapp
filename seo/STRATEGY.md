@@ -32,14 +32,15 @@ The technical base is good: fast pages, correct canonicals, a sitemap and struct
 
 All 49 articles are now credited to Silas Davis (8 were under two other names).
 
+The app rating was 4.8 from 4,500 ratings, which matched neither app store. The site, its structured data and the starter kit PDF now show the Google Play figure (4.5; 4.53 from 7,210 ratings on 29 December 2026). Refresh it now and then in the theme's `inc/site.php`.
+
 Semrush notices left alone on purpose: H1 matching the title (105), text-to-HTML ratio (112), nofollow on share buttons (202), thin tag pages hidden from search (4) and one unminified stylesheet (135). None is worth changing for ranking.
 
 ## Needs a decision
 
-1. **App rating.** The site and its structured data say 4.8 from 4,500 ratings. Google Play shows 4.53 from 7,210, and the US App Store shows 4.66 from 370. Google can ignore or penalise ratings that don't match, so use real figures or remove the rating from the structured data.
-2. **Spam links.** Linking domains went from 238 to 1,778 between September and October 2026. About 2,250 of 2,366 use link-seller adverts as their text ("premium seo authority links for…"). If anyone was paid for link building, stop. If not, it is unsolicited spam that Google normally ignores. Check Search Console for a manual action, and only disavow if there is one.
-3. **Health claims.** "How does the law of attraction work" says "medical miracles, anything can be achieved". The trauma, self-healing and weight-loss articles also need care. Google holds health topics to a higher standard: soften these and point readers to professional help.
-4. **Overlapping articles.** These compete with each other. Merge the weaker one into the stronger one and redirect it.
+1. **Spam links.** Linking domains went from 238 to 1,778 between September and October 2026. About 2,250 of 2,366 use link-seller adverts as their text ("premium seo authority links for…"). If anyone was paid for link building, stop. If not, it is unsolicited spam that Google normally ignores. Check Search Console for a manual action, and only disavow if there is one.
+2. **Health claims.** "How does the law of attraction work" says "medical miracles, anything can be achieved". The trauma, self-healing and weight-loss articles also need care. Google holds health topics to a higher standard: soften these and point readers to professional help.
+3. **Overlapping articles.** These compete with each other. Merge the weaker one into the stronger one and redirect it.
 
 | Keep | Merge in |
 |---|---|
