@@ -148,7 +148,7 @@
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua);
   var href = isAndroid ? play.getAttribute("href") : (isIOS ? appStore.getAttribute("href") : (document.getElementById("download") ? "#download" : "/#download"));
-  var label = isAndroid ? "Get it free on Google Play" : (isIOS ? "Get it free on the App Store" : "Get the free app");
+  var label = isAndroid ? "Free on Google Play" : (isIOS ? "Free on the App Store" : "Get the free app");
 
   var bar = document.createElement("div");
   bar.className = "install-bar";
@@ -163,7 +163,7 @@
   var text = document.createElement("div");
   text.className = "install-bar__text";
   var strong = document.createElement("strong"); strong.textContent = "Manifest";
-  var small = document.createElement("span"); small.textContent = "Free · 4.6★ · 1M+ downloads";
+  var small = document.createElement("span"); small.textContent = "4.6★ · 1M+ downloads";
   text.appendChild(strong); text.appendChild(small);
 
   var link = document.createElement("a");
