@@ -84,6 +84,14 @@
   /* ---------- Step 1: goal ---------- */
   var goal = document.getElementById("mo-goal");
   var goalErr = document.getElementById("mo-goal-error");
+  try {
+    var qGoal = new URLSearchParams(window.location.search).get("goal");
+    if (qGoal && qGoal.trim()) {
+      state.goal = qGoal.trim().slice(0, MAX_LEN);
+      save();
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  } catch (e) { /* ignore */ }
   goal.value = state.goal;
   goal.addEventListener("input", function () {
     state.goal = goal.value.slice(0, MAX_LEN);

@@ -49,7 +49,27 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/manifest+json image/svg+xml
 </IfModule>
 
+# Agents that ask for Markdown get the page's Markdown version (index.md beside each index.html)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} ^(.*/)$
+  RewriteCond %{DOCUMENT_ROOT}%1index.md -f
+  RewriteRule ^ %1index.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.(html|md)$">
+    Header append Vary "Accept"
+  </FilesMatch>
+  <FilesMatch "^index\.html$">
+    Header set Link '</llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt", <index.md>; rel="alternate"; type="text/markdown"'
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset utf-8 .md
   AddType font/woff2 .woff2
   AddType image/webp .webp
   AddType application/manifest+json .webmanifest

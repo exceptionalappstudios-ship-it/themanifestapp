@@ -6,6 +6,37 @@
   doc.classList.remove("no-js");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- WebMCP tools for in-browser agents (no-op where the API is absent) ---------- */
+  try {
+    var mc = navigator.modelContext;
+    if (mc && typeof mc.registerTool === "function") {
+      mc.registerTool({
+        name: "start_manifestation_session",
+        description: "Start the free five-minute manifestation session on themanifestapp.com with the user's goal filled in. Opens the online session page; the goal is kept only in the user's browser.",
+        inputSchema: { type: "object", properties: { goal: { type: "string", description: "The user's goal in the present tense, with a date, up to 280 characters" } }, required: ["goal"] },
+        execute: function (input) {
+          var g = String(input && input.goal ? input.goal : "").slice(0, 280);
+          window.location.href = "/manifest-online/" + (g ? "?goal=" + encodeURIComponent(g) : "");
+          return { content: [{ type: "text", text: "Opening the online manifestation session" + (g ? " with the goal: " + g : "") + "." }] };
+        }
+      });
+      mc.registerTool({
+        name: "get_manifest_app_links",
+        description: "Return the official App Store and Google Play links for the free Manifest law of attraction app, plus the free online session and the starter kit PDF.",
+        inputSchema: { type: "object", properties: {} },
+        execute: function () {
+          return { content: [{ type: "text", text: JSON.stringify({
+            ios: "https://apps.apple.com/us/app/manifest-law-of-attraction-app/id1542250872",
+            android: "https://play.google.com/store/apps/details?id=justimaginestudio.com.mindset_achieveyourgoals",
+            online_session: "https://themanifestapp.com/manifest-online/",
+            starter_kit_pdf: "https://themanifestapp.com/assets/guides/manifestation-starter-kit.pdf",
+            price: "Free, optional Pro upgrade"
+          }) }] };
+        }
+      });
+    }
+  } catch (err) { /* agents are optional */ }
+
   /* ---------- Sticky header shadow ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
