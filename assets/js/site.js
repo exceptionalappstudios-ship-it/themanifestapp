@@ -133,6 +133,69 @@
   });
 })();
 
+/* ---------- Typing animation for the sample goal ---------- */
+(function () {
+  "use strict";
+  var els = document.querySelectorAll("[data-type]");
+  if (!els.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var typeInto = function (el) {
+    var full = el.getAttribute("data-type") || "";
+    var i = 0, timer = null;
+    var tick = function () {
+      i += 1;
+      el.textContent = full.slice(0, i);
+      if (i < full.length) {
+        var ch = full.charAt(i - 1);
+        timer = setTimeout(tick, ch === " " ? 90 : (ch === "," || ch === "." ? 260 : 55));
+      } else {
+        timer = setTimeout(function () { i = 0; el.textContent = ""; timer = setTimeout(tick, 500); }, 4200);
+      }
+    };
+    el.textContent = "";
+    timer = setTimeout(tick, 400);
+    return function () { clearTimeout(timer); };
+  };
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { typeInto(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.5 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(typeInto);
+  }
+})();
+
+/* ---------- Count-up numbers ---------- */
+(function () {
+  "use strict";
+  var els = document.querySelectorAll("[data-count]");
+  if (!els.length) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fmt = function (v, d) { return d ? v.toFixed(d) : Math.round(v).toLocaleString("en-US"); };
+  var run = function (el) {
+    var target = parseFloat(el.getAttribute("data-count")) || 0;
+    var dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    if (reduce) { el.textContent = fmt(target, dec); return; }
+    var start = null, dur = 1800;
+    var step = function (t) {
+      if (start === null) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased, dec);
+      if (p < 1) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  };
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.4 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(run);
+  }
+})();
+
 /* ---------- Mobile install bar: one button, the right store for this phone ---------- */
 (function () {
   "use strict";

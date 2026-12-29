@@ -40,7 +40,9 @@
     gtag("config", ga4Id, { anonymize_ip: true, allow_google_signals: false });
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga4Id);
   }
-  document.head.appendChild(s);
+  var inject = function () { document.head.appendChild(s); };
+  if (document.readyState === "complete") { inject(); }
+  else { window.addEventListener("load", function () { setTimeout(inject, 1200); }); }
 
   /* One event API for both modes. With GTM the event lands as a dataLayer object
      ({event: "store_click", store: ...}) so a Custom Event trigger can pick it up. */
