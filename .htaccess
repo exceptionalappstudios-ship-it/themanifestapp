@@ -14,6 +14,10 @@ ErrorDocument 404 /404.html
   # Block hidden files (.git, .env, …) except /.well-known
   RewriteRule "(^|/)\.(?!well-known/)" - [F]
 
+  # /index.html and /dir/index.html -> clean URL
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /(.*/)?index\.html[?\ ] [NC]
+  RewriteRule ^(.*/)?index\.html$ /%1 [L,R=301]
+
   # Keep links from the previous sites working
   RewriteRule ^download/?$ /#download [NE,L,R=301]
   RewriteRule ^free-gift/?$ /#guides [NE,L,R=301]
