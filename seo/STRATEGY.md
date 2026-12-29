@@ -39,7 +39,11 @@ Semrush notices left alone on purpose: H1 matching the title (105), text-to-HTML
 ## Needs a decision
 
 1. **Spam links.** Linking domains went from 238 to 1,778 between September and October 2026. About 2,250 of 2,366 use link-seller adverts as their text ("premium seo authority links for…"). If anyone was paid for link building, stop. If not, it is unsolicited spam that Google normally ignores. Check Search Console for a manual action, and only disavow if there is one.
-2. **Health claims.** "How does the law of attraction work" says "medical miracles, anything can be achieved". The trauma, self-healing and weight-loss articles also need care. Google holds health topics to a higher standard: soften these and point readers to professional help.
+2. **Health claims.** The "medical miracles" line in "How does the law of attraction work" was replaced on 29 December 2026. Two others remain:
+   - The weight-loss article says readers will lose weight "not by diet or exercise, but by the Law of Attraction".
+   - The self-love article calls isolation "the number one cause of depression".
+
+   The trauma and self-healing articles should also point readers to professional help. Google holds health topics to a higher standard.
 3. **Overlapping articles.** These compete with each other. Merge the weaker one into the stronger one and redirect it.
 
 | Keep | Merge in |
