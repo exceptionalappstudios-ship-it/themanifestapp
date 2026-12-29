@@ -9,8 +9,12 @@
   /* ---------- Sticky header shadow ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
+    var scrolled = null;
     var onScroll = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 8);
+      var next = window.scrollY > 8;
+      if (next === scrolled) { return; }
+      scrolled = next;
+      window.requestAnimationFrame(function () { header.classList.toggle("is-scrolled", next); });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -253,10 +257,19 @@
       return r.bottom > 0 && r.top < window.innerHeight - 70;
     });
   };
+  var shown = null;
+  var ticking = false;
   var show = function () {
-    var on = window.scrollY > 420 && !badgesInView();
-    bar.hidden = !on;
-    document.body.classList.toggle("has-install-bar", on);
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      var on = window.scrollY > 420 && !badgesInView();
+      if (on === shown) { return; }
+      shown = on;
+      bar.hidden = !on;
+      document.body.classList.toggle("has-install-bar", on);
+    });
   };
   window.addEventListener("scroll", show, { passive: true });
   show();

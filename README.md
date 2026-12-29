@@ -65,3 +65,13 @@ acquisition report.
 
 On phones, `site.js` adds an install bar after the first scroll with a single store button
 chosen for the visitor's OS; it hides when store badges are on screen and can be dismissed.
+
+## CSS source
+
+`assets/css/site.css` is generated. Edit `src/css/site.css`, then rebuild it (drops unused rules and minifies):
+
+```bash
+npm i --no-save purgecss csso && node src/build-css.js
+```
+
+`src/` is not deployed: leave it out of the upload zip.
