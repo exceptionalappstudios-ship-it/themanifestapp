@@ -92,7 +92,23 @@
           "name": "Is my goal saved anywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only in your own browser, using local storage. Nothing you type is sent to us or anyone else. Clearing your browser data, or pressing “Delete my data”, removes it."
+            "text": "Only in your own browser, using local storage. Nothing you type or upload is sent to us or anyone else, including your picture. Clearing your browser data, or pressing “Delete my data”, removes it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download my vision card as an image or video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. After your session, the tool draws a vision card with your picture, goal and affirmations. Download it as a PNG for your lock screen, or as a 15-second video with music for your story. Both are made on your device, so nothing is uploaded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there music for the visualization?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose calm piano, deep ambient or an uplifting track and press “Play music” during the one-minute visualization. The music fades out when you move on."
           }
         },
         {
@@ -199,6 +215,19 @@
               <textarea id="mo-goal" rows="3" maxlength="280" placeholder="I live in my dream home by the sea by December 2027." aria-describedby="mo-goal-help mo-goal-error"></textarea>
               <p class="mo-help" id="mo-goal-help">Write it as if it’s already true. Example: “I have $10,000 saved by June 2027.”</p>
               <p class="mo-error" id="mo-goal-error" hidden>Write your goal to continue.</p>
+              <div class="mo-photo">
+                <img class="mo-photo-thumb" id="mo-photo-thumb" alt="Your goal picture" hidden>
+                <div class="mo-photo-body">
+                  <p class="mo-photo-title">Add a picture of your goal <span>(optional)</span></p>
+                  <p class="mo-help">The home, the place, the moment. It appears while you visualize and on your vision card, and it never leaves this device.</p>
+                  <p class="mo-photo-actions">
+                    <label class="btn btn--ghost btn--sm" for="mo-photo-input"><span id="mo-photo-label">Choose a picture</span></label>
+                    <input class="sr-only" id="mo-photo-input" type="file" accept="image/*">
+                    <button class="mo-text-btn" type="button" id="mo-photo-remove" hidden>Remove picture</button>
+                  </p>
+                  <p class="mo-error" id="mo-photo-error" hidden></p>
+                </div>
+              </div>
               <div class="mo-actions"><button class="btn" type="button" data-next>Next: affirmations</button></div>
             </div>
 
@@ -219,6 +248,7 @@
               <h3>Step 3 of 4: Visualize for one minute</h3>
               <div class="mo-vis">
                 <div class="mo-vis-text">
+                  <div class="mo-vis-photo" id="mo-vis-photo" hidden><img id="mo-vis-img" alt="Your goal picture"></div>
                   <p class="mo-label">Your goal</p>
                   <blockquote id="mo-vis-goal"></blockquote>
                   <ul id="mo-vis-affs"></ul>
@@ -227,6 +257,17 @@
                   <div class="mo-ring" id="mo-ring"><span id="mo-timer-text">60s</span></div>
                   <p class="mo-prompt" id="mo-prompt">Press start, then close your eyes.</p>
                   <button class="btn" type="button" id="mo-timer-start">Start 1-minute visualization</button>
+                  <div class="mo-music" role="group" aria-label="Background music">
+                    <button class="mo-music-btn" type="button" id="mo-music-toggle" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                      <span id="mo-music-label">Play music</span>
+                    </button>
+                    <select class="mo-music-pick" id="mo-music-track" aria-label="Music mood">
+                      <option value="calm">Calm piano</option>
+                      <option value="deep">Deep ambient</option>
+                      <option value="uplift">Uplifting</option>
+                    </select>
+                  </div>
                   <p class="sr-only" id="mo-timer-live" aria-live="polite"></p>
                 </div>
               </div>
@@ -247,10 +288,24 @@
                 <div><span class="mo-streak-num" id="mo-streak">0</span> <span id="mo-streak-note">days in a row</span></div>
                 <ol class="mo-week" id="mo-week" aria-label="Last 7 days"></ol>
               </div>
-              <div class="mo-app">
+              <div class="mo-export">
+                <div class="mo-export-preview">
+                  <canvas id="mo-canvas" width="1080" height="1350" role="img" aria-label="Preview of your vision card: your picture, goal and affirmations"></canvas>
+                </div>
+                <div class="mo-export-body">
+                  <p class="mo-label">Your vision card</p>
+                  <p>Your picture, goal and affirmations on one card. Save it as your lock screen, or download a 15-second video for your story.</p>
+                  <p class="mo-export-actions">
+                    <button class="btn btn--sm" type="button" id="mo-dl-image">Download image</button>
+                    <button class="btn btn--ghost btn--sm" type="button" id="mo-dl-video">Download video</button>
+                  </p>
+                  <p class="mo-help" id="mo-export-note" role="status">Made on your device. Nothing is uploaded.</p>
+                </div>
+              </div>
+              <div class="mo-app" id="mo-app" tabindex="-1">
                 <img src="/assets/img/app-icon-112.webp" alt="" width="48" height="48" loading="lazy">
                 <div>
-                  <p><strong>Keep it going with reminders twice a day.</strong> The free Manifest app adds a vision board, guided visualizations and a streak on your phone.</p>
+                  <p><strong>Make it a daily habit with the free Manifest app.</strong> Reminders twice a day, a vision board with all your pictures, guided visualizations and your streak, on your phone.</p>
                   <div class="store-badges">
               <a href="https://apps.apple.com/us/app/manifest-law-of-attraction-app/id1542250872" target="_blank" rel="noopener noreferrer"><img src="/assets/img/badge-app-store.webp" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
               <a href="https://play.google.com/store/apps/details?id=justimaginestudio.com.mindset_achieveyourgoals&amp;referrer=utm_source%3Dthemanifestapp.com%26utm_medium%3Dwebsite%26utm_campaign%3Dmanifest-online" target="_blank" rel="noopener noreferrer"><img src="/assets/img/badge-google-play.webp" alt="Get it on Google Play" width="134" height="40" loading="lazy"></a>
@@ -261,7 +316,7 @@
             </div>
           </div>
         </div>
-        <p class="mo-privacy">Private by design: your goal, affirmations and streak are stored only in this browser. Nothing is sent to a server.</p>
+        <p class="mo-privacy">Private by design: your goal, picture, affirmations and streak are stored only in this browser. Nothing is sent to a server.</p>
       </div>
     </section>
 
@@ -275,7 +330,7 @@
           <li><strong>Write one goal</strong> in the present tense, with a date. Specific beats vague: “I earn $6,000 a month doing work I enjoy”, not “more money”.</li>
           <li><strong>Add three affirmations</strong> that support it, and read them slowly.</li>
           <li><strong>Visualize for one minute.</strong> Picture the goal as already yours, then name the obstacle most likely to get in the way, and how you’ll handle it.</li>
-          <li><strong>Log the session</strong> and choose one small action for today.</li>
+          <li><strong>Log the session</strong>, choose one small action for today, and download your vision card as an image or a short video.</li>
           <li><strong>Come back tomorrow.</strong> Your streak is the best predictor that you’ll keep going.</li>
         </ol>
         <p>For the full method with examples, read <a href="/how-to-manifest/">how to manifest in 7 steps</a>. New to the idea? Start with <a href="/law-of-attraction/">what the law of attraction is</a>.</p>
@@ -290,7 +345,15 @@
 </details>
 <details class="faq-item">
   <summary>Is my goal saved anywhere?</summary>
-  <div class="answer"><p>Only in your own browser, using local storage. Nothing you type is sent to us or anyone else. Clearing your browser data, or pressing “Delete my data”, removes it.</p></div>
+  <div class="answer"><p>Only in your own browser, using local storage. Nothing you type or upload is sent to us or anyone else, including your picture. Clearing your browser data, or pressing “Delete my data”, removes it.</p></div>
+</details>
+<details class="faq-item">
+  <summary>Can I download my vision card as an image or video?</summary>
+  <div class="answer"><p>Yes. After your session, the tool draws a vision card with your picture, goal and affirmations. Download it as a PNG for your lock screen, or as a 15-second video with music for your story. Both are made on your device, so nothing is uploaded.</p></div>
+</details>
+<details class="faq-item">
+  <summary>Is there music for the visualization?</summary>
+  <div class="answer"><p>Yes. Choose calm piano, deep ambient or an uplifting track and press “Play music” during the one-minute visualization. The music fades out when you move on.</p></div>
 </details>
 <details class="faq-item">
   <summary>Do I need an account?</summary>
@@ -371,7 +434,6 @@
         <span>© 2019–<span data-year>2026</span> <a href="https://exceptionalappstudios.com/" target="_blank" rel="noopener noreferrer">Exceptional App Studios</a>. All rights reserved.</span>
         <span>iOS · Android</span>
       </div>
-      <div class="footer-word" aria-hidden="true"></div>
     </div>
   </footer>
 </body>
