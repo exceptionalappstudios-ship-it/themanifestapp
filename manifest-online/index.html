@@ -41,23 +41,22 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
-      "@id": "https://themanifestapp.com/manifest-online/#app",
-      "name": "Manifest online",
+      "@type": "WebPage",
+      "@id": "https://themanifestapp.com/manifest-online/#webpage",
       "url": "https://themanifestapp.com/manifest-online/",
+      "name": "Manifest online",
       "description": "A free manifestation website: write your goal, affirm it, visualize for one minute and keep a streak, right in your browser. No sign-up, nothing to install.",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires JavaScript",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+      "isPartOf": {
+        "@id": "https://themanifestapp.com/#website"
       },
-      "isAccessibleForFree": true,
+      "about": {
+        "@id": "https://themanifestapp.com/#app"
+      },
       "publisher": {
         "@id": "https://themanifestapp.com/#organization"
-      }
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
