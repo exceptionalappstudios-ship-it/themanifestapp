@@ -9,8 +9,9 @@ Audit date: 29 December 2026. Sources: Semrush (site audit, US keyword and backl
 | US keywords in Google's top 100 | 6, best position 57 |
 | Estimated monthly search visits | 0 |
 | Authority Score | 2 out of 100 |
-| Published articles | 49 (41 credited to one author) |
+| Published articles | 49 |
 | Semrush crawl before the fixes | 98 pages: 55 errors, 155 warnings, 164 notices |
+| Semrush crawl after the fixes | 98 pages: 0 errors, 127 warnings, 162 notices |
 
 The technical base is good: fast pages, correct canonicals, a sitemap and structured data. The site doesn't rank because it has almost no trusted links, its articles are thin or overlap, and titles weren't written for what people search.
 
@@ -28,6 +29,8 @@ The technical base is good: fast pages, correct canonicals, a sitemap and struct
 | Few links between articles | 6 articles had none | 61 links added; every article now has at least one |
 | 10 images without alt text; 2 internal links marked nofollow | Page check, Semrush 123 | Fixed |
 | No HTTPS enforcement header (HSTS) | Semrush 205 | Added, with three standard security headers |
+
+All 49 articles are now credited to Silas Davis (8 were under two other names).
 
 Semrush notices left alone on purpose: H1 matching the title (105), text-to-HTML ratio (112), nofollow on share buttons (202), thin tag pages hidden from search (4) and one unminified stylesheet (135). None is worth changing for ranking.
 
@@ -89,7 +92,7 @@ Aim for one or two well-checked articles a week. Three finished drafts are waiti
 
 ### 4. Earn trust (ongoing)
 
-- Add real author bios, photos and credentials. All three author pages are nearly empty.
+- Give Silas Davis a real bio, photo and relevant background. The author page has none, and every article now points to it.
 - Earn links with things worth citing: the free starter kit, printable vision board and 369 templates, or a survey of app users.
 - Link to these articles from themanifestapp.com (Authority Score 15) and the app store listings.
 - Never buy link packages.
@@ -104,7 +107,7 @@ Aim for one or two well-checked articles a week. Three finished drafts are waiti
 |---|---|---|
 | US keywords in top 100 | 6 | 80 or more |
 | Keywords in top 20 | 0 | 8 or more |
-| Semrush errors | 55 | 0 |
+| Semrush errors | 0 (was 55) | 0 |
 
 The targets are goals, not forecasts. Connect Google Search Console first, since only it shows real impressions and clicks. Submit `https://thelawofattractionapp.com/wp-sitemap.xml` there, then re-run the Semrush audit monthly (the project is set up).
 
