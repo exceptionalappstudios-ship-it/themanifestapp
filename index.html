@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Manifest App: Free Manifestation &amp; Law of Attraction App</title>
   <meta name="description" content="Manifest is a free manifestation and law of attraction app for iPhone and Android: one goal, daily affirmations, a vision board and a 5-minute daily practice.">
@@ -35,7 +35,9 @@
   <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <meta name="ga4-id" content="">
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/analytics.js" defer></script>
 
   <script type="application/ld+json">
 {
@@ -249,7 +251,7 @@
               <a href="https://apps.apple.com/us/app/manifest-law-of-attraction-app/id1542250872" target="_blank" rel="noopener noreferrer">
                 <img src="/assets/img/badge-app-store.webp" alt="Download on the App Store" width="150" height="50">
               </a>
-              <a href="https://play.google.com/store/apps/details?id=justimaginestudio.com.mindset_achieveyourgoals" target="_blank" rel="noopener noreferrer">
+              <a href="https://play.google.com/store/apps/details?id=justimaginestudio.com.mindset_achieveyourgoals&amp;referrer=utm_source%3Dthemanifestapp.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener noreferrer">
                 <img src="/assets/img/badge-google-play.webp" alt="Get it on Google Play" width="168" height="50">
               </a>
             </div>
@@ -264,7 +266,7 @@
         <div class="hero-art" aria-hidden="true">
           <span class="halo"></span>
           <div class="phone phone--tilt-r">
-            <img src="/assets/img/screens/manifest.webp" alt="" width="640" height="1393" fetchpriority="high">
+            <img src="/assets/img/screens/manifest.webp" srcset="/assets/img/screens/manifest-400.webp 400w, /assets/img/screens/manifest.webp 640w" sizes="(max-width: 940px) 68vw, 290px" alt="" width="640" height="1393" fetchpriority="high">
           </div>
           <figure class="photo-card photo-card--1"><img src="/assets/img/app/vision-boat.webp" alt="" width="320" height="320"></figure>
           <figure class="photo-card photo-card--2"><img src="/assets/img/app/vision-wedding.webp" alt="" width="320" height="320"></figure>
@@ -763,7 +765,7 @@
               <a href="https://apps.apple.com/us/app/manifest-law-of-attraction-app/id1542250872" target="_blank" rel="noopener noreferrer">
                 <img src="/assets/img/badge-app-store.webp" alt="Download on the App Store" width="150" height="50" loading="lazy">
               </a>
-              <a href="https://play.google.com/store/apps/details?id=justimaginestudio.com.mindset_achieveyourgoals" target="_blank" rel="noopener noreferrer">
+              <a href="https://play.google.com/store/apps/details?id=justimaginestudio.com.mindset_achieveyourgoals&amp;referrer=utm_source%3Dthemanifestapp.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener noreferrer">
                 <img src="/assets/img/badge-google-play.webp" alt="Get it on Google Play" width="168" height="50" loading="lazy">
               </a>
             </div>
@@ -793,7 +795,7 @@
             <a href="https://apps.apple.com/us/app/manifest-law-of-attraction-app/id1542250872" target="_blank" rel="noopener noreferrer">
               <img src="/assets/img/badge-app-store.webp" alt="Download on the App Store" width="120" height="40" loading="lazy">
             </a>
-            <a href="https://play.google.com/store/apps/details?id=justimaginestudio.com.mindset_achieveyourgoals" target="_blank" rel="noopener noreferrer">
+            <a href="https://play.google.com/store/apps/details?id=justimaginestudio.com.mindset_achieveyourgoals&amp;referrer=utm_source%3Dthemanifestapp.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome" target="_blank" rel="noopener noreferrer">
               <img src="/assets/img/badge-google-play.webp" alt="Get it on Google Play" width="134" height="40" loading="lazy">
             </a>
           </div>

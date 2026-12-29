@@ -862,3 +862,31 @@ ul, ol { margin: 0; padding: 0; }
   .mo-progress li { font-size: 0.72rem; }
   .mo-link { display: inline-block; margin: 10px 0 0; }
 }
+
+/* ---------- Mobile install bar ---------- */
+.install-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 30px -18px rgba(28, 26, 46, 0.4);
+  backdrop-filter: blur(10px);
+}
+.install-bar[hidden] { display: none; }
+.install-bar img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.install-bar__text { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.install-bar__text strong { font-size: 0.95rem; color: var(--ink); }
+.install-bar__text span { font-size: 0.78rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.install-bar__btn { min-height: 44px; padding: 0 16px; font-size: 0.88rem; white-space: nowrap; }
+.install-bar__close {
+  flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink-soft); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.install-bar__close:hover, .install-bar__close:focus-visible { background: var(--mist); color: var(--ink); }
+body.has-install-bar { padding-bottom: 76px; }
+@media (min-width: 761px) { .install-bar { display: none; } body.has-install-bar { padding-bottom: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .install-bar:not([hidden]) { animation: install-bar-in 0.3s ease; }
+  @keyframes install-bar-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+}

@@ -205,6 +205,7 @@
     while (keys.length > 400) delete state.sessions[keys.shift()];
     save();
     renderStreak();
+    document.dispatchEvent(new CustomEvent("manifest:track", { detail: { name: "online_session_complete", params: { mood: chosenMood || "none" } } }));
     doneMsg.hidden = false;
     doneMsg.textContent = storageOk
       ? "Session saved. Come back tomorrow to keep your streak going."

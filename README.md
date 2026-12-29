@@ -49,3 +49,15 @@ Upload everything except `.git` and `README.md` into the site's `public_html` fo
 
 - The Content-Security-Policy only allows files from this domain, plus the YouTube privacy-enhanced player, which loads only after a visitor presses play. Keep scripts and styles in their files, not inline, or the CSP will block them.
 - Review copy, ratings and user counts are taken from the previous version of the site. Keep them in line with the store listings.
+
+## Analytics
+
+`assets/js/analytics.js` loads Google Analytics 4 only when the `<meta name="ga4-id" content="">`
+tag in each page's head holds a Measurement ID (`G-XXXXXXXXXX`). It respects Do Not Track and
+Global Privacy Control, turns ad storage off, and sends these events: `store_click` (store,
+placement, device), `kit_download`, `blog_click`, `video_play`, `online_session_complete`.
+Google Play links carry `utm_source`, `utm_medium` and `utm_campaign=<page>` for Play Console's
+acquisition report. The CSP (meta tags and `.htaccess`) allows the Google Analytics hosts.
+
+On phones, `site.js` adds an install bar after the first scroll with a single store button
+chosen for the visitor's OS; it hides when store badges are on screen and can be dismissed.

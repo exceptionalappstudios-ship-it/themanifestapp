@@ -132,3 +132,69 @@
     el.textContent = String(new Date().getFullYear());
   });
 })();
+
+/* ---------- Mobile install bar: one button, the right store for this phone ---------- */
+(function () {
+  "use strict";
+  if (!window.matchMedia("(max-width: 760px)").matches) return;
+  var appStore = document.querySelector('a[href*="apps.apple.com"]');
+  var play = document.querySelector('a[href*="play.google.com"]');
+  if (!appStore || !play) return;
+  var dismissed = false;
+  try { dismissed = window.sessionStorage.getItem("install-bar") === "off"; } catch (err) { /* storage blocked */ }
+  if (dismissed) return;
+
+  var ua = navigator.userAgent;
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var href = isAndroid ? play.getAttribute("href") : (isIOS ? appStore.getAttribute("href") : (document.getElementById("download") ? "#download" : "/#download"));
+  var label = isAndroid ? "Get it free on Google Play" : (isIOS ? "Get it free on the App Store" : "Get the free app");
+
+  var bar = document.createElement("div");
+  bar.className = "install-bar";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "Get the app");
+  bar.setAttribute("data-placement", "install_bar");
+  bar.hidden = true;
+
+  var icon = document.createElement("img");
+  icon.src = "/assets/img/app-icon-112.webp"; icon.alt = ""; icon.width = 40; icon.height = 40; icon.loading = "lazy";
+
+  var text = document.createElement("div");
+  text.className = "install-bar__text";
+  var strong = document.createElement("strong"); strong.textContent = "Manifest";
+  var small = document.createElement("span"); small.textContent = "Free · 4.6★ · 1M+ downloads";
+  text.appendChild(strong); text.appendChild(small);
+
+  var link = document.createElement("a");
+  link.className = "btn btn--sm install-bar__btn";
+  link.href = href;
+  link.textContent = label;
+  if (isAndroid || isIOS) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+
+  var close = document.createElement("button");
+  close.type = "button"; close.className = "install-bar__close"; close.setAttribute("aria-label", "Hide this bar");
+  close.textContent = "×";
+  close.addEventListener("click", function () {
+    bar.hidden = true; document.body.classList.remove("has-install-bar");
+    try { window.sessionStorage.setItem("install-bar", "off"); } catch (err) { /* ignore */ }
+  });
+
+  bar.appendChild(icon); bar.appendChild(text); bar.appendChild(link); bar.appendChild(close);
+  document.body.appendChild(bar);
+
+  var targets = document.querySelectorAll(".store-badges");
+  var badgesInView = function () {
+    return Array.prototype.some.call(targets, function (t) {
+      var r = t.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight - 70;
+    });
+  };
+  var show = function () {
+    var on = window.scrollY > 420 && !badgesInView();
+    bar.hidden = !on;
+    document.body.classList.toggle("has-install-bar", on);
+  };
+  window.addEventListener("scroll", show, { passive: true });
+  show();
+})();
