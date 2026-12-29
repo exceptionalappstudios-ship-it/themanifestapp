@@ -80,7 +80,7 @@
       var id = btn.getAttribute("data-video-id") || "";
       if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return; // only well-formed YouTube IDs
       var iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&modestbranding=1&playsinline=1";
       iframe.title = btn.getAttribute("data-video-title") || "The Manifest App video";
       iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
