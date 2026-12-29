@@ -22,6 +22,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^download/?$ /#download [NE,L,R=301]
   RewriteRule ^free-gift/?$ /#guides [NE,L,R=301]
   RewriteRule ^llm\.txt$ /llms.txt [L,R=301]
+  RewriteRule ^(sitemap_index|page-sitemap|post-sitemap|wp-sitemap)\.xml$ /sitemap.xml [L,R=301]
   RewriteRule ^guides/manifestation-starter-kit\.pdf$ /assets/guides/manifestation-starter-kit.pdf [L,R=301]
   RewriteRule ^images/app-icon\.png$ /assets/img/app-icon.png [L,R=301]
 </IfModule>
