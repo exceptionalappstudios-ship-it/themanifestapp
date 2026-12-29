@@ -904,6 +904,9 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
 .btn { background: linear-gradient(135deg, #7c3aed, #5b2bd0); border-color: transparent; box-shadow: 0 10px 24px -12px rgba(91, 43, 208, 0.7); }
 .btn:hover { background: linear-gradient(135deg, #8b5cf6, #6d3fd6); box-shadow: 0 14px 30px -12px rgba(91, 43, 208, 0.8); }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); box-shadow: none; }
+.btn--ghost:hover { background: #fff; color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.btn:focus-visible { outline-offset: 2px; border-radius: 999px; }
+.mo-suggest-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 18px 0 0; }
 .site-header { background: rgba(255, 255, 255, 0.86); }
 .brand span { background: linear-gradient(90deg, #4c1d95, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .section-head .eyebrow { padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 20px; }
