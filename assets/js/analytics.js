@@ -1,33 +1,58 @@
-/* The Manifest App: optional Google Analytics 4.
-   Loads only when <meta name="ga4-id" content="G-XXXXXXX"> is set, and never when the
-   visitor has asked not to be tracked (Do Not Track or Global Privacy Control).
-   Tracks the handful of actions that matter: store clicks, the online session,
-   starter-kit downloads, blog clicks and video plays. */
+/* The Manifest App: Google Tag Manager / Google Analytics 4.
+   Reads two optional meta tags in the page head:
+     <meta name="gtm-id" content="GTM-XXXXXXX">   Google Tag Manager container (preferred)
+     <meta name="ga4-id" content="G-XXXXXXXXXX">  direct GA4, used only when no GTM id is set
+   Nothing loads when both are empty, or when the visitor has asked not to be tracked
+   (Do Not Track or Global Privacy Control).
+   Pushes the actions that matter to the dataLayer: store clicks, completed online
+   sessions, starter-kit downloads, blog clicks and video plays. */
 (function () {
   "use strict";
 
-  var meta = document.querySelector('meta[name="ga4-id"]');
-  var id = meta ? (meta.getAttribute("content") || "").trim() : "";
-  if (!/^G-[A-Z0-9]{4,14}$/.test(id)) return;
+  function metaValue(name) {
+    var m = document.querySelector('meta[name="' + name + '"]');
+    return m ? (m.getAttribute("content") || "").trim() : "";
+  }
+  var gtmId = metaValue("gtm-id");
+  var ga4Id = metaValue("ga4-id");
+  var useGtm = /^GTM-[A-Z0-9]{4,12}$/.test(gtmId);
+  var useGa4 = !useGtm && /^G-[A-Z0-9]{4,14}$/.test(ga4Id);
+  if (!useGtm && !useGa4) return;
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
-
-  gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "granted"
-  });
   gtag("js", new Date());
-  gtag("config", id, { anonymize_ip: true, allow_google_signals: false });
 
   var s = document.createElement("script");
   s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  if (useGtm) {
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(gtmId);
+  } else {
+    gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "granted"
+    });
+    gtag("config", ga4Id, { anonymize_ip: true, allow_google_signals: false });
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga4Id);
+  }
   document.head.appendChild(s);
+
+  /* One event API for both modes. With GTM the event lands as a dataLayer object
+     ({event: "store_click", store: ...}) so a Custom Event trigger can pick it up. */
+  function track(name, params) {
+    if (useGtm) {
+      var row = { event: name };
+      Object.keys(params || {}).forEach(function (k) { row[k] = params[k]; });
+      window.dataLayer.push(row);
+    } else {
+      gtag("event", name, params || {});
+    }
+  }
 
   function placementOf(el) {
     var p = el.closest("[data-placement]");
@@ -43,28 +68,29 @@
     return "";
   }
 
+  var device = /Android/i.test(navigator.userAgent) ? "android" : (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? "ios" : "desktop");
+
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[href]");
     if (!a) return;
     var href = a.getAttribute("href") || "";
     var store = storeOf(href);
-    var device = /Android/i.test(navigator.userAgent) ? "android" : (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? "ios" : "desktop");
     if (store) {
-      gtag("event", "store_click", { store: store, placement: placementOf(a), device: device, link_url: href.split("?")[0] });
+      track("store_click", { store: store, placement: placementOf(a), device: device, link_url: href.split("?")[0] });
     } else if (/\.pdf($|\?)/i.test(href)) {
-      gtag("event", "kit_download", { placement: placementOf(a), file_name: href.split("/").pop() });
+      track("kit_download", { placement: placementOf(a), file_name: href.split("/").pop() });
     } else if (href.indexOf("thelawofattractionapp.com") !== -1) {
-      gtag("event", "blog_click", { placement: placementOf(a), link_url: href });
+      track("blog_click", { placement: placementOf(a), link_url: href });
     }
   }, true);
 
   document.addEventListener("click", function (e) {
-    if (e.target.closest(".video-card[data-video-id]")) gtag("event", "video_play", { placement: "video" });
+    if (e.target.closest(".video-card[data-video-id]")) track("video_play", { placement: "video" });
   }, true);
 
   /* Pages may announce their own milestones: document.dispatchEvent(new CustomEvent("manifest:track", {detail: {name, params}})) */
   document.addEventListener("manifest:track", function (e) {
     var d = e.detail || {};
-    if (typeof d.name === "string" && /^[a-z_]{3,40}$/.test(d.name)) gtag("event", d.name, d.params || {});
+    if (typeof d.name === "string" && /^[a-z_]{3,40}$/.test(d.name)) track(d.name, d.params || {});
   });
 })();
