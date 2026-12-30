@@ -1167,7 +1167,7 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
 .video-card--hero::after { background: linear-gradient(180deg, rgba(27, 17, 64, 0) 50%, rgba(27, 17, 64, 0.55) 100%); }
 .video-card--hero .play { width: 86px; height: 86px; }
 .video-card__label { position: absolute; left: 18px; bottom: 16px; z-index: 2; color: #fff; font-size: 0.82rem; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: rgba(27, 17, 64, 0.55); border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px); }
-.hero-art--video .float-card--review { top: 7%; right: 0; }
+.hero-art--video .float-card--review { top: 6%; bottom: auto; right: -4%; }
 @media (max-width: 940px) {
   .hero-art--video { padding: 6px 0 0; }
   .hero-art--video .float-card--review { display: none; }
