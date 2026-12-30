@@ -300,7 +300,9 @@ ul, ol { margin: 0; padding: 0; }
 }
 .video-card:hover .play { transform: scale(1.06); }
 .video-card .play svg { width: 26px; height: 26px; margin-left: 4px; }
-.video-card iframe { width: 100%; height: 100%; border: 0; }
+.video-card iframe { width: 100%; height: 100%; border: 0; position: relative; z-index: 3; }
+.video-card.is-playing::after, .video-card.is-playing .play, .video-card.is-playing .video-card__label { display: none; }
+.video-card.is-playing { cursor: default; }
 .video-note { text-align: center; margin: 20px 0 0; font-size: 0.8rem; color: var(--muted); }
 @media (max-width: 940px) {
   
@@ -1161,15 +1163,15 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
 .video-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin: 10px 0 0; }
 /* Hero video */
 .hero-art--video { min-height: 0; padding: 14px 0 28px; animation: none; }
-.video-card--hero { aspect-ratio: 16 / 9; max-width: 600px; border-radius: 24px; z-index: 2; border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 44px 90px -34px rgba(0, 0, 0, 0.85); }
+.video-card--hero { aspect-ratio: 9 / 16; width: min(320px, 72vw); max-width: 320px; border-radius: 30px; z-index: 2; border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 44px 90px -34px rgba(0, 0, 0, 0.85); }
 .video-card--hero::after { background: linear-gradient(180deg, rgba(27, 17, 64, 0) 50%, rgba(27, 17, 64, 0.55) 100%); }
 .video-card--hero .play { width: 86px; height: 86px; }
 .video-card__label { position: absolute; left: 18px; bottom: 16px; z-index: 2; color: #fff; font-size: 0.82rem; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: rgba(27, 17, 64, 0.55); border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px); }
-.hero-art--video .float-card--review { bottom: -4px; right: -6px; }
+.hero-art--video .float-card--review { bottom: 10%; right: 0; }
 @media (max-width: 940px) {
   .hero-art--video { padding: 6px 0 0; }
   .hero-art--video .float-card--review { display: none; }
-  .video-card--hero { max-width: none; border-radius: 18px; }
+  .video-card--hero { width: min(300px, 72vw); border-radius: 26px; margin: 0 auto; }
   .video-card--hero .play { width: 68px; height: 68px; }
 }
 /* Store screenshots row */
