@@ -1160,6 +1160,12 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
 .tile--video .tile-copy { padding: 36px; }
 .tile--video .video-wrap { padding: 24px 36px 24px 0; }
 .tile--video .video-card { max-width: 300px; margin: 0 auto; }
+.video-wrap--pair { display: flex; justify-content: center; gap: 18px; }
+.video-fig { margin: 0; width: min(230px, 42vw); flex: none; }
+.video-fig .video-card { max-width: none; }
+.video-fig figcaption { margin-top: 10px; text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+.tile-sub { color: var(--muted); font-size: 0.95rem; margin: -12px 0 22px; max-width: 34ch; }
+@media (max-width: 760px) { .video-wrap--pair { gap: 12px; } .video-fig { width: min(200px, 44vw); } }
 .video-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin: 10px 0 0; }
 /* Hero video */
 .hero-art--video { min-height: 0; padding: 14px 0 28px; animation: none; }
