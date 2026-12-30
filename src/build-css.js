@@ -10,7 +10,7 @@ const pages = ["index.html", "404.html", "law-of-attraction/index.html", "how-to
   const res = await new PurgeCSS().purge({
     content: pages.map((f) => path.join(root, f)),
     css: [path.join(root, "src/css/site.css")],
-    safelist: { standard: ["no-js", "typed", "hidden"], deep: [/^is-/, /^has-/, /^mo-/, /^install-bar/, /^board/, /^polaroid/, /^slide/, /^label/, /^typed/, /^aff-/], greedy: [/^install-bar/] },
+    safelist: { standard: ["no-js", "typed", "hidden"], deep: [/^is-/, /^has-/, /^lenis/, /^mo-/, /^install-bar/, /^board/, /^polaroid/, /^slide/, /^label/, /^typed/, /^aff-/], greedy: [/^install-bar/] },
     fontFace: false, keyframes: true, variables: true,
   });
   const min = csso.minify(res[0].css, { restructure: false }).css;
