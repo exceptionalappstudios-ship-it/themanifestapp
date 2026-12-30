@@ -39,17 +39,30 @@
 
   /* ---------- Parallax: a few decorative elements drift with scroll (desktop, transforms only) ---------- */
   var plx = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
-  if (plx.length && !reduceMotion && window.matchMedia("(min-width: 761px) and (hover: hover)").matches) {
+  var plxProg = Array.prototype.slice.call(document.querySelectorAll("[data-plx-progress]"));
+  if ((plx.length || plxProg.length) && !reduceMotion && window.matchMedia("(min-width: 761px) and (hover: hover)").matches) {
     var plxTick = false;
     var plxUpdate = function () {
       plxTick = false;
       var vh = window.innerHeight;
+      var refRects = {};
       plx.forEach(function (el) {
         var r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) return;
         var f = parseFloat(el.getAttribute("data-parallax")) || 0;
+        var refSel = el.getAttribute("data-plx-ref");
+        if (refSel) {
+          if (!refRects[refSel]) { var refEl = document.querySelector(refSel); refRects[refSel] = refEl ? refEl.getBoundingClientRect() : r; }
+          r = refRects[refSel];
+        }
         var y = (r.top + r.height / 2 - vh / 2) * -f;
         el.style.setProperty("--py", y.toFixed(1) + "px");
+      });
+      plxProg.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var p = (vh * 0.95 - r.top) / (vh * 0.55);
+        p = p < 0 ? 0 : p > 1 ? 1 : p;
+        el.style.setProperty("--p", p.toFixed(3));
       });
     };
     var plxRequest = function () { if (!plxTick) { plxTick = true; window.requestAnimationFrame(plxUpdate); } };

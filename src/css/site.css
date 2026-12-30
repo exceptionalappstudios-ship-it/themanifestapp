@@ -1198,7 +1198,12 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
   .screens-track[aria-hidden="true"] { display: none; }
 }
 /* Parallax: scroll-driven offsets set by site.js on desktop, transforms only */
-[data-parallax] { will-change: transform; }
+@media (min-width: 761px) and (hover: hover) { [data-parallax] { will-change: transform; } }
+[data-parallax].reveal.is-visible { transform: translate3d(0, var(--py, 0px), 0); }
+.review[data-parallax].is-visible:hover { transform: translate3d(0, calc(var(--py, 0px) - 4px), 0); }
+.hero-copy, .stat-card { transform: translate3d(0, var(--py, 0px), 0); }
+.screens-viewport { perspective: 1400px; }
+.screens-tilt { --p: 1; transform-origin: 50% 0; transform: rotateX(calc(16deg * (1 - var(--p)))) translate3d(0, calc(70px * (1 - var(--p))), 0); opacity: calc(0.35 + 0.65 * var(--p)); }
 .hero-art .orb { transform: translate3d(0, var(--py, 0px), 0); }
 .video-card--hero { transform: translate3d(0, var(--py, 0px), 0); }
 .phone--tile { transform: translate3d(0, var(--py, 0px), 0); }
