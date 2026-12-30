@@ -1183,10 +1183,28 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
 /* Store screenshots row */
 .screens { padding-bottom: clamp(32px, 5vw, 56px); }
 .screens .section-head { margin-bottom: 24px; }
-.screens-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px max(20px, calc((100vw - var(--container)) / 2 + 20px)) 28px; scrollbar-width: thin; scrollbar-color: var(--accent-soft) transparent; -webkit-overflow-scrolling: touch; }
-.screens-track:focus-visible { outline: 2px solid var(--violet); outline-offset: -2px; }
-.screens-track img { flex: none; width: 230px; height: auto; border-radius: 22px; scroll-snap-align: center; box-shadow: var(--shadow-md); background: #2b1d5c; }
-@media (max-width: 640px) { .screens-track { gap: 12px; padding-bottom: 22px; } .screens-track img { width: 200px; border-radius: 18px; } }
+.screens-viewport { overflow: hidden; padding: 12px 0 28px; }
+.screens-viewport:focus-visible { outline: 2px solid var(--violet); outline-offset: -2px; }
+.screens-marquee { display: flex; width: max-content; animation: screens-scroll 48s linear infinite; }
+.screens-track { display: flex; gap: 18px; padding-right: 18px; }
+.screens-track img { flex: none; width: 230px; height: auto; border-radius: 22px; box-shadow: var(--shadow-md); background: #2b1d5c; }
+.screens-viewport:hover .screens-marquee, .screens-viewport:focus-within .screens-marquee { animation-play-state: paused; }
+@keyframes screens-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 640px) { .screens-track { gap: 12px; padding-right: 12px; } .screens-track img { width: 200px; border-radius: 18px; } .screens-marquee { animation-duration: 36s; } }
+@media (prefers-reduced-motion: reduce) {
+  .screens-marquee { animation: none; }
+  .screens-viewport { overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: max(20px, calc((100vw - var(--container)) / 2 + 20px)); }
+  .screens-track img { scroll-snap-align: center; }
+  .screens-track[aria-hidden="true"] { display: none; }
+}
+/* Parallax: scroll-driven offsets set by site.js on desktop, transforms only */
+[data-parallax] { will-change: transform; }
+.hero-art .orb { transform: translate3d(0, var(--py, 0px), 0); }
+.video-card--hero { transform: translate3d(0, var(--py, 0px), 0); }
+.phone--tile { transform: translate3d(0, var(--py, 0px), 0); }
+.board { transform: translate3d(0, var(--py, 0px), 0); }
+.guide-card img { transform: translate3d(0, var(--py, 0px), 0) scale(1.08); }
+.guide-card:hover img { transform: translate3d(0, var(--py, 0px), 0) scale(1.13); }
 .tile .link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; color: var(--accent); margin-bottom: 26px; }
 
 @media (max-width: 1000px) {
@@ -1241,11 +1259,11 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
   background: radial-gradient(circle, rgba(167, 139, 250, 0.35) 0%, rgba(167, 139, 250, 0) 70%);
 }
 .kit-cover {
-  width: 100%; border-radius: 12px; transform: rotate(-4deg);
+  width: 100%; border-radius: 12px; transform: translate3d(0, var(--py, 0px), 0) rotate(-4deg);
   box-shadow: 0 40px 50px -30px rgba(40, 20, 90, 0.55), 0 0 0 1px rgba(21, 18, 31, 0.06);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.kit:hover .kit-cover { transform: rotate(-1deg) translateY(-4px); }
+.kit:hover .kit-cover { transform: translate3d(0, var(--py, 0px), 0) rotate(-1deg) translateY(-4px); }
 .kit-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
 .kit-chips li {
   display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px;
@@ -1322,7 +1340,7 @@ h1 em, h2 em, h3 em, .guide-title em { font-weight: 640; }
   .cta-band .lead { max-width: 540px; margin: 0 0 30px; }
   .cta-band .store-badges { justify-content: flex-start; }
   .cta-band .cta-icon { margin: 0 0 22px; }
-  .cta-art { display: block; grid-column: 2; grid-row: 1; width: 250px; justify-self: end; transform: rotate(5deg); margin: 10px 8px 0 0; }
+  .cta-art { display: block; grid-column: 2; grid-row: 1; width: 250px; justify-self: end; transform: translate3d(0, var(--py, 0px), 0) rotate(5deg); margin: 10px 8px 0 0; }
   .cta-art img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.8); }
   .trust-cards { grid-column: 1 / -1; grid-row: 2; max-width: none; margin-top: 44px; }
   .trust-cards li { padding: 18px 22px; }
