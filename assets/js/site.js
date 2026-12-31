@@ -101,7 +101,17 @@
   var YT_ORIGIN = "https://www.youtube-nocookie.com";
   var players = [];
   var ytCmd = function (p, func) {
+    if (p.video) { // self-hosted <video>: drive it directly
+      if (func === "pauseVideo" || func === "stopVideo") p.video.pause();
+      else if (func === "playVideo") { var pr = p.video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      return;
+    }
     try { p.iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: [] }), YT_ORIGIN); } catch (e) { /* not loaded yet */ }
+  };
+  var setState = function (p, state) {
+    p.state = state;
+    setPauseLabel(p);
+    if (state === 1) players.forEach(function (o) { if (o !== p && (o.state === 1 || o.state === 3)) ytCmd(o, "pauseVideo"); });
   };
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var setPauseLabel = function (p) {
@@ -132,11 +142,7 @@
       var p = players[i];
       if (e.source !== p.iframe.contentWindow) continue;
       if (data.event === "onReady") { p.ready = true; if (finePointer) ytCmd(p, "playVideo"); }
-      if (data.event === "infoDelivery" && data.info && typeof data.info.playerState === "number") {
-        p.state = data.info.playerState;
-        setPauseLabel(p);
-        if (p.state === 1) players.forEach(function (o) { if (o !== p && (o.state === 1 || o.state === 3)) ytCmd(o, "pauseVideo"); });
-      }
+      if (data.event === "infoDelivery" && data.info && typeof data.info.playerState === "number") setState(p, data.info.playerState);
     }
   });
   var viewWatcher = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
@@ -146,31 +152,57 @@
       });
     });
   }, { threshold: 0.25 }) : null;
-  document.querySelectorAll(".video-card[data-video-id]").forEach(function (btn) {
+  var ownVideo = /^\/assets\/video\/[A-Za-z0-9_-]+\.mp4$/; // only files served from this site
+  document.querySelectorAll(".video-card[data-video-id], .video-card[data-video-src]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var id = btn.getAttribute("data-video-id") || "";
-      if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return; // only well-formed YouTube IDs
-      var iframe = document.createElement("iframe");
-      iframe.src = YT_ORIGIN + "/embed/" + id + "?rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(window.location.origin);
-      iframe.title = btn.getAttribute("data-video-title") || "The Manifest App video";
-      iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.setAttribute("allowfullscreen", "");
+      var src = btn.getAttribute("data-video-src") || "";
+      var media, video = null, iframe = null;
+      if (src) {
+        if (!ownVideo.test(src)) return;
+        var small = btn.getAttribute("data-video-src-small") || "";
+        if (small && ownVideo.test(small) && window.matchMedia("(max-width: 940px)").matches) src = small;
+        video = document.createElement("video");
+        video.src = src;
+        video.controls = true; video.playsInline = true; video.preload = "auto";
+        video.setAttribute("playsinline", ""); video.setAttribute("controlslist", "nodownload");
+        var posterImg = btn.querySelector("img");
+        if (posterImg && posterImg.currentSrc) video.poster = posterImg.currentSrc;
+        video.setAttribute("aria-label", btn.getAttribute("data-video-title") || "The Manifest App video");
+        media = video;
+      } else {
+        if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return; // only well-formed YouTube IDs
+        iframe = document.createElement("iframe");
+        iframe.src = YT_ORIGIN + "/embed/" + id + "?rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(window.location.origin);
+        iframe.title = btn.getAttribute("data-video-title") || "The Manifest App video";
+        iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.setAttribute("allowfullscreen", "");
+        media = iframe;
+      }
       var wrap = document.createElement("div");
       wrap.className = btn.className + " is-playing";
-      wrap.appendChild(iframe);
+      wrap.appendChild(media);
       var ctl = document.createElement("div");
       ctl.className = "video-ctl" + (btn.classList.contains("video-card--hero") ? " video-ctl--dark" : "");
       ctl.setAttribute("aria-label", "Video controls");
       var pause = makeCtlButton("Play", "M8 5v14l11-7z");
       var close = makeCtlButton("Close", "M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z");
       ctl.appendChild(pause.btn); ctl.appendChild(close.btn);
-      var p = { iframe: iframe, wrap: wrap, ctl: ctl, state: -1, ready: false, pauseBtn: pause.btn, pauseIcon: pause.icon, pauseText: pause.text };
+      var p = { iframe: iframe, video: video, wrap: wrap, ctl: ctl, state: -1, ready: false, pauseBtn: pause.btn, pauseIcon: pause.icon, pauseText: pause.text };
       pause.btn.hidden = true;
       players.push(p);
-      iframe.addEventListener("load", function () {
-        try { iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: players.indexOf(p) + 1 }), YT_ORIGIN); } catch (e) { /* ignore */ }
-      });
+      if (video) {
+        video.addEventListener("playing", function () { setState(p, 1); });
+        video.addEventListener("pause", function () { setState(p, 2); });
+        video.addEventListener("ended", function () { setState(p, 0); });
+        video.addEventListener("waiting", function () { setState(p, 3); });
+        var started = video.play(); if (started && started.catch) started.catch(function () {}); // the click is the user gesture
+      } else {
+        iframe.addEventListener("load", function () {
+          try { iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: players.indexOf(p) + 1 }), YT_ORIGIN); } catch (e) { /* ignore */ }
+        });
+      }
       pause.btn.addEventListener("click", function () { ytCmd(p, p.state === 1 ? "pauseVideo" : "playVideo"); });
       close.btn.addEventListener("click", function () {
         ytCmd(p, "stopVideo");
@@ -185,7 +217,7 @@
       wrap.insertAdjacentElement("afterend", ctl);
       var art = wrap.closest(".hero-art"); if (art) art.classList.add("is-watching");
       if (viewWatcher) viewWatcher.observe(wrap);
-      iframe.focus();
+      media.focus();
     });
   });
 

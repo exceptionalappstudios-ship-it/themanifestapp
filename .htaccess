@@ -37,7 +37,7 @@ ErrorDocument 404 /404.html
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 
   # Cache static assets for a long time, always revalidate pages
-  <FilesMatch "\.(css|js|woff2|webp|png|jpg|svg|ico|pdf)$">
+  <FilesMatch "\.(css|js|woff2|webp|png|jpg|svg|ico|pdf|mp4)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt|webmanifest)$">
@@ -72,6 +72,7 @@ ErrorDocument 404 /404.html
   AddCharset utf-8 .md
   AddType font/woff2 .woff2
   AddType image/webp .webp
+  AddType video/mp4 .mp4
   AddType application/manifest+json .webmanifest
   AddType text/plain .txt
 </IfModule>
