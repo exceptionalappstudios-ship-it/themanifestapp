@@ -53,7 +53,7 @@ Upload everything except `.git` and `README.md` into the site's `public_html` fo
 ## Analytics
 
 `assets/js/analytics.js` loads Google Tag Manager when `<meta name="gtm-id" content="GTM-...">` is
-set in a page's head (container GTM-NSGZV7DG today), or Google Analytics 4 directly when only
+set in a page's head (container GTM-MKG27MMW today), or Google Analytics 4 directly when only
 `<meta name="ga4-id" content="G-...">` is set. It respects Do Not Track and Global Privacy
 Control, and pushes these dataLayer events: `store_click` (store, placement, device),
 `kit_download`, `blog_click`, `video_play`, `online_session_complete`. In GTM, catch them with
