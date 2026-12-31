@@ -94,13 +94,64 @@
     });
   }
 
-  /* ---------- Click-to-load YouTube (privacy-enhanced, nothing loads until pressed) ---------- */
+  /* ---------- Click-to-load YouTube (privacy-enhanced, nothing loads until pressed) ----------
+     Each embed gets its own Pause/Play and Close buttons under the card (YouTube's own controls can be
+     tiny in a narrow portrait player), auto-pauses when it scrolls out of view, and pauses the others
+     when it starts. Commands go over postMessage to the player; no YouTube script is loaded. */
+  var YT_ORIGIN = "https://www.youtube-nocookie.com";
+  var players = [];
+  var ytCmd = function (p, func) {
+    try { p.iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: [] }), YT_ORIGIN); } catch (e) { /* not loaded yet */ }
+  };
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var setPauseLabel = function (p) {
+    var playing = p.state === 1;
+    if (playing) p.pauseBtn.hidden = false; // shown once the player has really started (touch devices need YouTube's own first tap)
+    p.pauseBtn.setAttribute("aria-pressed", String(playing));
+    p.pauseText.textContent = playing ? "Pause" : "Play";
+    p.pauseBtn.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+    p.pauseIcon.setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
+  };
+  var makeCtlButton = function (label, iconPath) {
+    var b = document.createElement("button");
+    b.type = "button";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", iconPath); path.setAttribute("fill", "currentColor");
+    svg.appendChild(path);
+    var text = document.createElement("span"); text.textContent = label;
+    b.setAttribute("aria-label", label);
+    b.appendChild(svg); b.appendChild(text);
+    return { btn: b, icon: path, text: text };
+  };
+  window.addEventListener("message", function (e) {
+    if (e.origin !== YT_ORIGIN || typeof e.data !== "string") return;
+    var data; try { data = JSON.parse(e.data); } catch (err) { return; }
+    for (var i = 0; i < players.length; i++) {
+      var p = players[i];
+      if (e.source !== p.iframe.contentWindow) continue;
+      if (data.event === "onReady") { p.ready = true; if (finePointer) ytCmd(p, "playVideo"); }
+      if (data.event === "infoDelivery" && data.info && typeof data.info.playerState === "number") {
+        p.state = data.info.playerState;
+        setPauseLabel(p);
+        if (p.state === 1) players.forEach(function (o) { if (o !== p && (o.state === 1 || o.state === 3)) ytCmd(o, "pauseVideo"); });
+      }
+    }
+  });
+  var viewWatcher = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      players.forEach(function (p) {
+        if (p.wrap === en.target && !en.isIntersecting && (p.state === 1 || p.state === 3)) ytCmd(p, "pauseVideo");
+      });
+    });
+  }, { threshold: 0.25 }) : null;
   document.querySelectorAll(".video-card[data-video-id]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var id = btn.getAttribute("data-video-id") || "";
       if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return; // only well-formed YouTube IDs
       var iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&modestbranding=1&playsinline=1";
+      iframe.src = YT_ORIGIN + "/embed/" + id + "?rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(window.location.origin);
       iframe.title = btn.getAttribute("data-video-title") || "The Manifest App video";
       iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -108,10 +159,62 @@
       var wrap = document.createElement("div");
       wrap.className = btn.className + " is-playing";
       wrap.appendChild(iframe);
+      var ctl = document.createElement("div");
+      ctl.className = "video-ctl" + (btn.classList.contains("video-card--hero") ? " video-ctl--dark" : "");
+      ctl.setAttribute("aria-label", "Video controls");
+      var pause = makeCtlButton("Play", "M8 5v14l11-7z");
+      var close = makeCtlButton("Close", "M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z");
+      ctl.appendChild(pause.btn); ctl.appendChild(close.btn);
+      var p = { iframe: iframe, wrap: wrap, ctl: ctl, state: -1, ready: false, pauseBtn: pause.btn, pauseIcon: pause.icon, pauseText: pause.text };
+      pause.btn.hidden = true;
+      players.push(p);
+      iframe.addEventListener("load", function () {
+        try { iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: players.indexOf(p) + 1 }), YT_ORIGIN); } catch (e) { /* ignore */ }
+      });
+      pause.btn.addEventListener("click", function () { ytCmd(p, p.state === 1 ? "pauseVideo" : "playVideo"); });
+      close.btn.addEventListener("click", function () {
+        ytCmd(p, "stopVideo");
+        if (viewWatcher) viewWatcher.unobserve(wrap);
+        players.splice(players.indexOf(p), 1);
+        ctl.remove();
+        wrap.replaceWith(btn);
+        var art = btn.closest(".hero-art"); if (art) art.classList.remove("is-watching");
+        btn.focus();
+      });
       btn.replaceWith(wrap);
+      wrap.insertAdjacentElement("afterend", ctl);
+      var art = wrap.closest(".hero-art"); if (art) art.classList.add("is-watching");
+      if (viewWatcher) viewWatcher.observe(wrap);
       iframe.focus();
     });
   });
+
+  /* ---------- Store screenshot strip: drifts on its own, stops the moment you touch or scroll it ---------- */
+  var strip = document.querySelector(".screens-viewport");
+  if (strip && !reduceMotion && strip.querySelectorAll(".screens-track").length > 1) {
+    var stripHold = 0, stripLast = null, stripHover = false;
+    var stripSpeed = window.matchMedia("(max-width: 640px)").matches ? 34 : 42; // px per second
+    var hold = function (ms) { stripHold = Math.max(stripHold, Date.now() + ms); };
+    var stripStep = function (t) {
+      var half = strip.scrollWidth / 2;
+      if (half > 0) {
+        if (stripLast !== null && !stripHover && Date.now() > stripHold && document.visibilityState === "visible") {
+          strip.scrollLeft += stripSpeed * Math.min(0.05, (t - stripLast) / 1000);
+        }
+        if (strip.scrollLeft >= half) strip.scrollLeft -= half;        // seamless loop, both directions
+        else if (strip.scrollLeft < 1 && Date.now() > stripHold) strip.scrollLeft += half;
+      }
+      stripLast = t;
+      window.requestAnimationFrame(stripStep);
+    };
+    ["pointerdown", "touchstart", "wheel", "keydown"].forEach(function (ev) { strip.addEventListener(ev, function () { hold(6000); }, { passive: true }); });
+    ["touchend", "pointerup"].forEach(function (ev) { strip.addEventListener(ev, function () { hold(6000); }, { passive: true }); });
+    strip.addEventListener("mouseenter", function () { stripHover = true; });
+    strip.addEventListener("mouseleave", function () { stripHover = false; });
+    strip.addEventListener("focusin", function () { stripHover = true; });
+    strip.addEventListener("focusout", function () { stripHover = false; });
+    window.requestAnimationFrame(stripStep);
+  }
 
   /* ---------- FAQ tabs (WAI-ARIA tabs pattern) ---------- */
   var tablist = document.querySelector('[role="tablist"]');
